@@ -1377,8 +1377,11 @@ void Alpha2::send_commands_(const uint8_t *command_ids, size_t num_commands) {
 }
 
 void Alpha2::write_power(bool state) {
-  const uint8_t commands[] = {GENI_CMD_REMOTE, static_cast<uint8_t>(state ? GENI_CMD_START : GENI_CMD_STOP)};
-  this->send_commands_(commands, 2);
+  // STOP / START alone, without REMOTE (7) first. Tested on an ALPHA2 GO 15-60
+  // on 2026-12-01: both stop and start the pump, and after START it runs within
+  // ~13 s; with REMOTE + START it stayed in Stop for ~49 s.
+  const uint8_t command = state ? GENI_CMD_START : GENI_CMD_STOP;
+  this->send_commands_(&command, 1);
 }
 
 void Alpha2Switch::write_state(bool state) {
