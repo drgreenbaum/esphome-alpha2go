@@ -271,7 +271,8 @@ static const int16_t GENI_RESPONSE_PREVENT_DISPLAY_SLEEP_OFFSET = 0;
 // (dest/source swapped plus a spurious extra byte) - the frame format below
 // is corrected (same math as the read requests, checked against known CRCs).
 //
-// Only START/STOP/REMOTE from that table are used. Operating mode,
+// Only START/STOP from that table are used (REMOTE is not needed; see
+// write_power()). Operating mode,
 // setpoints and settings are written as GENIbus Class 10 SET frames instead
 // (decoded from Android HCI snoop captures of the Grundfos GO app) - see
 // write_operating_mode() and friends in alpha2.cpp.
@@ -283,7 +284,6 @@ static const uint8_t GENI_OPSPEC_SET = 0x80;  // OR'd with the command count
 
 static const uint8_t GENI_CMD_STOP = 5;
 static const uint8_t GENI_CMD_START = 6;
-static const uint8_t GENI_CMD_REMOTE = 7;
 #endif
 
 class Alpha2 : public esphome::ble_client::BLEClientNode, public PollingComponent {
